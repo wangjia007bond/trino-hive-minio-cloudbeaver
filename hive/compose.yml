@@ -1,0 +1,19 @@
+include:
+  - ../catalog/hive/compose.yml
+
+services:
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:24.3.4
+    container_name: cloudbeaver
+    ports:
+      - "8978:8978"
+    depends_on:
+      - trino-coordinator
+
+  trino-coordinator:
+    image: 'trinodb/trino:476'
+    hostname: trino-coordinator
+    ports:
+      - '8080:8080'
+    volumes:
+      - ./etc:/etc/trino
